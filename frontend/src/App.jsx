@@ -14,20 +14,24 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [filter, setFilter] = useState('all')
+  const [priority, setPriority] = useState('')
 
   const loadTasks = useCallback(async () => {
     setLoading(true)
     setError(null)
     try {
       const doneFilter = filter === 'done' ? true : filter === 'active' ? false : undefined
-      const data = await api.listTasks({ done: doneFilter })
+      const data = await api.listTasks({ 
+        done: doneFilter,
+        priority: priority || undefined,
+      })
       setTasks(data)
     } catch (e) {
       setError(e.message)
     } finally {
       setLoading(false)
     }
-  }, [filter])
+  }, [filter, priority])
 
   useEffect(() => {
     loadTasks()
