@@ -1,8 +1,8 @@
 const PRIORITY_LABEL = { low: 'Низкий', medium: 'Средний', high: 'Высокий' }
 
-export default function TaskList({ tasks, onToggleDone, onDelete }) {
+export default function TaskList({ tasks, isFiltered, onToggleDone, onDelete }) {
   if (tasks.length === 0) {
-    return <div className="state-msg">Задач пока нет — добавьте первую выше.</div>
+    return <div className="state-msg">{isFiltered ? 'Ничего не найдено' : 'Задач пока нет — добавьте первую выше.'}</div>
   }
 
   return (
