@@ -238,3 +238,18 @@ body {
 .task-card__delete:hover {
   color: var(--high);
 }
+.filters__select {
+  margin-left: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filters__select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
