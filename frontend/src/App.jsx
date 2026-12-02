@@ -78,11 +78,18 @@ export default function App() {
           ))}
         </div>
 
+        <select className="filters__select" value={priority} onChange={(e) => setPriority(e.target.value)} aria-label="Фильтр по приоритету">
+          <option value="">Любой приоритет</option>
+          <option value="high">Высокий</option>
+          <option value="medium">Средний</option>
+          <option value="low">Низкий</option>
+        </select>
+
         {error && <div className="error-banner">Ошибка: {error}</div>}
         {loading ? (
           <div className="state-msg">Загрузка…</div>
         ) : (
-          <TaskList tasks={tasks} onToggleDone={handleToggleDone} onDelete={handleDelete} />
+          <TaskList tasks={tasks} isFiltered={filter !== 'all' || priority !== ''} onToggleDone={handleToggleDone} onDelete={handleDelete} />
         )}
       </main>
     </div>

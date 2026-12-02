@@ -3,7 +3,7 @@ import { useState } from 'react'
 export default function TaskForm({ onCreate }) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
-  const [priority, setPriority] = useState('medium')
+  const [priority, setPriority] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
   async function handleSubmit(e) {
